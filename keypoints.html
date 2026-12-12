@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>849 重点计算题 & 作图题总结</title>
+<style>
+:root{--navy:#1f3864;--blue:#2e75b6;--red:#c00000;--bg:#f3f6fb;--card:#fff;--muted:#6b7280;--line:#d9e2f3}
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:#1f2937;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.7}
+header{background:linear-gradient(135deg,#1f3864,#2e75b6);color:#fff;padding:22px 18px 16px}
+header h1{margin:0 0 6px;font-size:22px;letter-spacing:.5px}
+header p{margin:0;opacity:.9;font-size:13px}
+header a{color:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 4px 18px rgba(31,56,100,.06);margin-bottom:16px}
+h2{font-size:19px;color:var(--navy);margin:4px 0 4px;padding-left:10px;border-left:5px solid var(--blue)}
+h3{font-size:15px;color:#1f3864;margin:18px 0 6px}
+.sub{color:var(--muted);font-size:12px;margin:0 0 12px}
+.model{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:10px 12px;margin:10px 0;background:#fbfdff}
+.model.hot{border-left-color:var(--red);background:#fffaf9}
+.model h4{margin:0 0 6px;font-size:14.5px;color:#14325c}
+.model.hot h4{color:var(--red)}
+.formula{background:#0f2b52;color:#e8f0ff;border-radius:8px;padding:8px 10px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.75;overflow-x:auto;white-space:pre-wrap;margin:6px 0}
+.formula b{color:#ffd166;font-weight:600}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.25}
+.frac>span{padding:0 8px}
+.frac .num{border-bottom:1.5px solid #cfe0ff;padding-bottom:2px}
+.frac .den{padding-top:2px}
+.formula .frac{color:#fff}
+
+ul{margin:6px 0 6px 20px;padding:0}
+li{margin:3px 0}
+.k{color:var(--red);font-weight:600}
+.ref{font-size:12px;color:var(--muted);margin-top:6px}
+code{background:#eef4ff;border-radius:4px;padding:1px 5px;font-size:13px;color:#1f3864}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:8px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#eef4ff;color:#14325c}
+.tip{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 12px;font-size:13.5px;margin:10px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}.wrap{padding:10px}.panel{padding:12px}header h1{font-size:18px}}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding:0">
+    <h1>上海大学 849｜重点计算题 &amp; 作图题总结</h1>
+    <p>基于 2002—2026 真题 483 题归纳 · 208 道计算/作图 · 公式 + 套路 + 真题索引</p>
+  </div>
+  <p style="margin:8px 0 0;font-size:13px"><a href="index.html">← 返回题库</a> · <a href="recite.html">背诵手册 →</a> · <a href="diagrams.html">画图题图解 →</a> · <a href="history.html">历年原文（OCR）</a></p>
+</header>
+
+<div class="wrap">
+
+<div class="panel">
+  <h2 id="s1">先看结论：计算 / 作图题的权重</h2>
+  <table>
+    <tr><th>单元</th><th>计算+作图题数</th><th>最常见的两个考法</th></tr>
+    <tr><td>第1章 原子结构与键合</td><td>1</td><td>键合力–距离曲线（极少单独考）</td></tr>
+    <tr><td>第2章 固体结构</td><td>39</td><td>晶面/晶向指数 + 晶面间距、密度反推结构</td></tr>
+    <tr><td>第3章 晶体缺陷</td><td>25</td><td>空位浓度求形成能、位错反应判据</td></tr>
+    <tr><td>第4章 原子扩散</td><td>24</td><td>渗碳/脱碳 erf 解、D0 与 Q 的换算</td></tr>
+    <tr><td>第5章 形变与再结晶</td><td>47</td><td>临界分切应力（Schmid）、Hall–Petch</td></tr>
+    <tr><td>第6章 纯晶体凝固</td><td>23</td><td>形核半径/形核功、铸锭三区作图</td></tr>
+    <tr class="hot"><td>第7章 二元相图</td><td>36</td><td>杠杆定律 + Fe-Fe3C 组织量、成分过冷判据</td></tr>
+    <tr><td>第8章 三元相图</td><td>10</td><td>重心/直线法则、四相平衡冷却分析</td></tr>
+  </table>
+  <p class="sub">备注：第9章（亚稳态）以简答为主，计算仅零星出现；“历史代表题”不计入。</p>
+</div>
+
+<div class="panel">
+  <h2 id="s2">一、公式速查卡（考前背这一页）</h2>
+
+  <h3>晶体几何</h3>
+  <div class="formula">立方晶系面间距：<b>d(hkl) = a / √(h²+k²+l²)</b>
+六方晶系：1/d² = 4/3·(h²+hk+k²)/a² + l²/c²
+两晶面夹角：cosθ = (h₁h₂+k₁k₂+l₁l₂) / √(h₁²+k₁²+l₁²)·√(h₂²+k₂²+l₂²)
+晶向夹角：cosθ = (u₁u₂+v₁v₂+w₁w₂) / |u₁v₁w₁|·|u₂v₂w₂|
+面密度 ρs = 该面上原子数 / 面积　线密度 ρl = 该方向原子数 / 长度
+原子半径：bcc r=√3a/4　fcc r=√2a/4　hcp c/a=1.633
+理论密度：<b>ρ = <span class="frac"><span class="num">n·M</span><span class="den">N<sub>A</sub>·a³</span></span></b>（分子＝晶胞质量 n·M/N<sub>A</sub>，分母＝晶胞体积 a³；n：sc 1、bcc 2、fcc 4）</div>
+
+  <h3>缺陷与扩散</h3>
+  <div class="formula">空位平衡浓度：<b>C_v = exp(−Q_v / kT)</b>
+两温度联立：ln(C₁/C₂) = (Q_v/k)·(1/T₂ − 1/T₁)
+位错反应判据：<b>Σb = 0 且 b₁² + b₂² &gt; b₃²</b>（能量降低才可进行）
+Fick 第一定律：J = −D·dc/dx　　第二定律：∂c/∂t = D·∂²c/∂x²
+半无限长扩散（渗碳/脱碳）：<b>(C_x − C₀)/(C_s − C₀) = 1 − erf(x / 2√(Dt))</b>
+温度系数：<b>D = D₀·exp(−Q/RT)</b>，ln(D₁/D₂) = −(Q/R)(1/T₁ − 1/T₂)
+扩散距离估算：x ≈ √(Dt)（量级题直接用）</div>
+
+  <h3>形变与再结晶</h3>
+  <div class="formula">Schmid 定律：<b>τ = σ·cosφ·cosλ = σ·m</b>（m 为取向因子）
+临界分切应力已知时：σ_s = τ_c / (cosφ·cosλ)，取所有滑移系中 m 最大者
+Hall–Petch：<b>σ_s = σ₀ + k·d^(−1/2)</b>
+真应力–真应变（Hollomon）：σ = K·ε^n
+再结晶温度估算：<b>T_再 ≈ (0.35~0.4)·T_m（K）</b>
+再结晶动力学（Avrami）：X = 1 − exp(−k·t^n)
+晶粒长大：d^n − d₀^n = k·t（n≈2）</div>
+
+  <h3>凝固与相图</h3>
+  <div class="formula">过冷度驱动力：<b>ΔG_V = L_m·ΔT / T_m</b>
+均匀形核：<b>r* = 2σ·T_m /(L_m·ΔT)</b>　　ΔG* = 16πσ³T_m² /(3L_m²ΔT²)
+非均匀形核：ΔG*_het = ΔG*_hom·f(θ)，f(θ) = (2+cosθ)(1−cosθ)²/4
+相律：f = C − P + 2
+杠杆定律：w_L = (C₀ − C_α)/(C_L − C_α)，w_α = (C_L − C₀)/(C_L − C_α)
+正常凝固（Scheil）：<b>C_S = k₀·C₀·(1−f)^(k₀−1)</b>
+有效分配系数：k_E = k₀ / [k₀ + (1−k₀)·e^(−Rδ/D)]
+成分过冷临界：<b>G/R ≥ |m|·C₀·(1−k₀)/(k₀·D)</b>（保持平面界面）
+区域熔炼：C_S/C₀ = 1 − (1−k₀)·e^(−k₀x/L)</div>
+</div>
+
+<div class="panel">
+  <h2 id="s3">二、第2章 固体结构（39 题，性价比最高）</h2>
+
+  <div class="model hot">
+    <h4>模型 1｜晶面指数 / 晶向指数 / 晶面间距（年年有）</h4>
+    <div class="formula">d(hkl) = a/√(h²+k²+l²)</div>
+    <ul>
+      <li><b>三步：</b>①定坐标原点（不在所求面上）→ ②读截距（用 a 的倍数表示，负号写头上）→ ③取倒数、通分、化最简整数。</li>
+      <li><b>晶向：</b>终点坐标减起点坐标，化最简整数比，负号写在数字上方。</li>
+      <li>面间距与点阵常数、指数直接代入；<span class="k">注意 hkl 带负号时先平方再开方</span>。</li>
+      <li>常配套问“密排面/密排方向”：fcc {111}⟨110⟩、bcc {110}⟨111⟩、hcp (0001)⟨11-20⟩。</li>
+    </ul>
+    <div class="ref">真题：18-849-Q1、11-849-Q1、23-849-二-1、23-847-Q8、22-849-Q1、22-918-Q7</div>
+  </div>
+
+  <div class="model hot">
+    <h4>模型 2｜密度计算 / 由密度反推晶体结构</h4>
+    <div class="formula">ρ = <span class="frac"><span class="num">n·M</span><span class="den">N<sub>A</sub>·a³</span></span>　　由 ρ 反推每个晶胞的原子数 n = <span class="frac"><span class="num">ρ·N<sub>A</sub>·a³</span><span class="den">M</span></span>（结果取整判断结构）</div>
+    <p class="sub" style="margin-top:4px">写法说明：横线就是分数线，上面是分子、下面是分母；文本里用 “/” 表示同一件事，括号内的整体都在分母上。</p>
+    <ul>
+      <li>先判断每个晶胞的原子数 n（sc 1、bcc 2、fcc 4、hcp 6），再代公式；单位统一到 cm 与 g。</li>
+      <li>反推题：算出 n 后四舍五入到整数，1→简单立方、2→bcc、4→fcc；顺带说明实测密度略低的原因（空位、晶界、微孔、杂质）。</li>
+      <li><span class="k">坑：a 用 nm 给、ρ 用 g/cm³ 时，a 要换成 cm（1 nm = 10⁻⁷ cm），立方后是 10⁻²¹。</span></li>
+    </ul>
+    <div class="ref">真题：22-847-Q2、21-847-Q3、20-848-Q1（配套画 (111) 面 + 面密度）</div>
+  </div>
+
+  <div class="model">
+    <h4>模型 3｜原子密度 / 致密度 / 配位数</h4>
+    <div class="formula">面密度 = 面上原子数/面积；致密度 = 晶胞原子体积/晶胞体积</div>
+    <ul>
+      <li>面密度：先画该面在晶胞中的截形，数“完整属于该面”的原子（角上 1/4、棱上 1/2、面上 1），再除以面积（如 fcc (111)：2 原子/√3a²/2）。</li>
+      <li>致密度：sc 0.52、bcc 0.68、fcc/hcp 0.74。</li>
+    </ul>
+    <div class="ref">真题：22-918-Q7、20-848-Q1、18-849-Q1(2)</div>
+  </div>
+
+  <div class="model">
+    <h4>模型 4｜固溶体与化合物（计算少、判断多）</h4>
+    <ul>
+      <li>间隙固溶体条件：r_溶质/r_溶剂 &lt; 0.59（Hägg 规则），且电负性差小。</li>
+      <li>电子浓度（价电子数/原子数）判断电子化合物相（如 Cu-Zn 的 β、γ、ε 相）。</li>
+      <li>离子晶体：r⁺/r⁻ 比值定配位数（0.225~0.414 八面体 6 配位等）。</li>
+    </ul>
+    <div class="ref">真题：22-918-Q10、23-921 系列多选</div>
+  </div>
+
+  <h3>作图要点</h3>
+  <ul>
+    <li>立方晶胞画晶面：按截距定三点，连成面并涂色；负指数面画在对称位置并标 −1 等。</li>
+    <li>画“原子位于面上的位置”时，把面放大成二维点阵再圈原子。</li>
+  </ul>
+</div>
+
+<div class="panel">
+  <h2 id="s4">三、第3章 晶体缺陷（25 题）</h2>
+
+  <div class="model hot">
+    <h4>模型 1｜空位平衡浓度 → 空位形成能</h4>
+    <div class="formula">C_v = exp(−Q_v/kT)　→　Q_v = k·ln(C₁/C₂) / (1/T₂ − 1/T₁)</div>
+    <ul>
+      <li>温度必须换成 K；C₁/C₂ 是“浓度之比”，题目给“降为原来的 1/n”就取 n。</li>
+      <li>结果 J 换 eV：÷1.602×10⁻¹⁹；常见金属 Q_v ≈ 1~2 eV，可用来自检。</li>
+    </ul>
+    <div class="ref">真题：21-849-Q4、20-849-Q5、22-918-Q6（配套问空位对性能的影响）</div>
+  </div>
+
+  <div class="model hot">
+    <h4>模型 2｜位错反应能否进行</h4>
+    <div class="formula">判据：Σb = 0（几何条件）且 b₁² + b₂² &gt; b₃²（能量条件）</div>
+    <ul>
+      <li>先做矢量加法验证反应物/产物柏氏矢量守恒，再平方比大小。</li>
+      <li>常见结论：fcc 中 a/2[01-1] + a/2[2-11] → a/2[11-0] 可以（层错能角度解释）；Frank 位错不可滑移，只能攀移。</li>
+      <li>遇“位错交割”作图：刃-螺交割产生扭折/割阶，符号靠“割阶长度与柏氏矢量关系”判断。</li>
+    </ul>
+    <div class="ref">真题：23-849-Q4、23-847-Q10、24-848-Q4、19-849-Q4（交截图）、22-918-Q11、22-918-Q18（Orowan 绕过 τ=Gb/λ）</div>
+  </div>
+
+  <div class="model">
+    <h4>模型 3｜位错密度与强度</h4>
+    <ul>
+      <li>ρ = 位错线总长度/体积（cm⁻²）；退火态 ~10⁶、冷变形 ~10¹² cm⁻²。</li>
+      <li>τ ≈ αGb√ρ 或 τ ≈ Gb/l（粒子间距），用于解释加工硬化/第二相强化。</li>
+    </ul>
+    <div class="ref">真题：20-847-Q8（单晶铜滑移面上的分切应力 + 位错密度估算）</div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2 id="s5">四、第4章 原子扩散（24 题）</h2>
+
+  <div class="model hot">
+    <h4>模型 1｜渗碳 / 脱碳（erf 解）</h4>
+    <div class="formula">(C_x − C₀)/(C_s − C₀) = 1 − erf(x / 2√(Dt))</div>
+    <ul>
+      <li>三步：①算 erf 值 → ②查表得 z = x/(2√(Dt)) → ③解 x 或 t（或反求 D）。</li>
+      <li>脱碳时 C_s 与 C₀ 的角色互换，本质相同；<span class="k">别把 erf 的系数 1 漏掉、别把 x 放进根号。</span></li>
+      <li>常配套问“为什么 930 ℃ 渗碳比 780 ℃ 快”：D 随 T 指数增大 + 奥氏体溶解度大。</li>
+    </ul>
+    <div class="ref">真题：21-849-Q2（900 ℃ 脱碳求扩散系数）、24-847-Q5、22-918-Q8</div>
+  </div>
+
+  <div class="model hot">
+    <h4>模型 2｜D₀ 与激活能 Q 的换算</h4>
+    <div class="formula">D = D₀·exp(−Q/RT)　→　Q = R·ln(D₁/D₂)/(1/T₂ − 1/T₁)</div>
+    <ul>
+      <li>两点温度求 Q；已知 Q 求某温度 D；已知两点 D 求 D₀（lnD 对 1/T 作图斜率 = −Q/R）。</li>
+      <li>Q 常用 kJ/mol，R = 8.314 J/(mol·K)，<span class="k">单位不统一是最大失分点</span>。</li>
+    </ul>
+    <div class="ref">真题：24-847-Q5（两种激活能比较谁升温更快）、20-919-Q6、12-849-Q8（由数据表讨论影响因素）</div>
+  </div>
+
+  <div class="model">
+    <h4>模型 3｜稳态扩散通量（薄板 / 圆筒）</h4>
+    <div class="formula">J = −D·Δc/Δx；圆筒稳态：J = D·(c₁−c₂)/(r·ln(r₂/r₁))</div>
+    <ul>
+      <li>薄板直接用 Fick I；厚壁管用圆柱坐标，注意“单位面积”按圆柱面积算。</li>
+    </ul>
+    <div class="ref">真题：22-918-Q9（厚壁管 + 铁膜渗氢计算）</div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2 id="s6">五、第5章 形变与再结晶（47 题，第二大块）</h2>
+
+  <div class="model hot">
+    <h4>模型 1｜临界分切应力（Schmid）</h4>
+    <div class="formula">τ = σ·cosφ·cosλ；已知 τ_c → σ_s = τ_c/(cosφ·cosλ)</div>
+    <ul>
+      <li>φ：拉力轴与滑移面法线夹角；λ：拉力轴与滑移方向夹角；cosφcosλ 即取向因子 m。</li>
+      <li>判断“哪个滑移系先开动”：算各系 m，取最大；立方晶体可用方向余弦点积快速算。</li>
+      <li><span class="k">坑：φ 是“面法线”夹角不是“面”的夹角；λ 是滑移方向夹角。</span></li>
+    </ul>
+    <div class="ref">真题：24-848-Q7（bcc (1-10)[111]）、22-918-Q19（fcc 铜 [001] 拉伸）、05-849-Q5（70 MPa 求分切应力）</div>
+  </div>
+
+  <div class="model hot">
+    <h4>模型 2｜Hall–Petch 晶粒细化强化</h4>
+    <div class="formula">σ_s = σ₀ + k·d^(−1/2)</div>
+    <ul>
+      <li>两点数据联立求 σ₀ 与 k，再算第三点；或直接线性外推。</li>
+      <li>解释题要带“晶界阻碍位错滑移、位错塞积、细晶提高塑韧性”。</li>
+    </ul>
+    <div class="ref">真题：20-848-Q6（1 mm 与 0.0625 mm 求 0.0196 mm）、21-919-Q4（纯铁曲线读 k）</div>
+  </div>
+
+  <div class="model hot">
+    <h4>模型 3｜再结晶激活能与再结晶温度</h4>
+    <div class="formula">t₁/t₂ = exp[−(Q/R)(1/T₁ − 1/T₂)]（同一转变量下）；T_再 ≈ (0.35~0.4)T_m</div>
+    <ul>
+      <li>“400 ℃ 1 h 完成、500 ℃ 多长时间完成”这类题直接用上式。</li>
+      <li>再结晶温度判据：保温 1 h 完成 95% 再结晶对应的温度。</li>
+    </ul>
+    <div class="ref">真题：22-849-Q6（Cu-30%Zn，Q=250 kJ/mol）、25-849-Q10</div>
+  </div>
+
+  <div class="model">
+    <h4>模型 4｜冷变形量–晶粒尺寸曲线（读图分析）</h4>
+    <ul>
+      <li>曲线三段：小变形（晶粒粗大、临界变形度附近异常长大）→ 中等变形（晶粒细化）→ 大变形（趋于稳定）。</li>
+      <li>答题模板：先描述趋势，再解释（形核率 vs 长大速率、临界变形度储能不足）。</li>
+    </ul>
+    <div class="ref">真题：18-849-Q9、25-849-Q10、21-919-Q4</div>
+  </div>
+
+  <h3>作图要点</h3>
+  <ul>
+    <li>位错交割示意图：画交割前后两段位错线，标出扭折/割阶方向与长度（=柏氏矢量分量）。</li>
+    <li>滑移与孪晶对比图：滑移是平移、孪晶是镜面对称切变。</li>
+  </ul>
+</div>
+
+<div class="panel">
+  <h2 id="s7">六、第6章 纯晶体凝固（23 题）</h2>
+
+  <div class="model hot">
+    <h4>模型 1｜均匀形核临界半径 / 形核功</h4>
+    <div class="formula">r* = 2σT_m/(L_m·ΔT)　　ΔG* = 16πσ³T_m²/(3L_m²ΔT²) = (4/3)πr*²σ</div>
+    <ul>
+      <li>由“给定 r* 和 ΔT”反求 σ 或 L_m 是常见变式。</li>
+      <li>非均匀形核：ΔG*_het = ΔG*_hom·f(θ)，θ 越小越易形核；f(θ) 由 (2+cosθ)(1−cosθ)²/4 算。</li>
+    </ul>
+    <div class="ref">真题：18-849-Q8（球形 vs 立方形核比较）、24-848-Q6、23-847-II-1（纯镍 r*=1 nm 求 σ）</div>
+  </div>
+
+  <div class="model">
+    <h4>模型 2｜相律与单组元相图（水）</h4>
+    <div class="formula">f = C − P + 2；Clausius–Clapeyron：dp/dT = L/(T·ΔV)</div>
+    <ul>
+      <li>f=0 三相点（温度压力都定）、f=1 两相共存（一条线）、f=2 单相区。</li>
+      <li>高压锅原理：p↑ → 沸点↑（沿液-气线移动）。</li>
+    </ul>
+    <div class="ref">真题：16-849-Q6（画 p=700 MPa 的 T-t 图）</div>
+  </div>
+
+  <h3>作图要点（高频）</h3>
+  <ul>
+    <li><b>铸锭三区图</b>：表层激冷细晶区 → 柱状晶区（垂直模壁、择优取向）→ 中心等轴晶区；标箭头写形成原因（过冷度、温度梯度、对流/杂质）。</li>
+    <li>温度梯度–成分过冷示意图：画 T_L 曲线与三条温度梯度直线 G₁&lt;G₂&lt;G₃，标注过冷区。</li>
+  </ul>
+  <div class="ref">真题：26-849-综合2、22-849-Q5(1)</div>
+</div>
+
+<div class="panel">
+  <h2 id="s8">七、第7章 二元相图与合金凝固（36 题，重中之重）</h2>
+
+  <div class="model hot">
+    <h4>模型 1｜杠杆定律（相组成物 vs 组织组成物）</h4>
+    <div class="formula">w_L = (C₀ − C_α)/(C_L − C_α)；w_α = (C_L − C₀)/(C_L − C_α)</div>
+    <ul>
+      <li>先画垂线定温度，找该温度下两相/两组织的成分点；<span class="k">“相组成物”用相界成分，“组织组成物”用组织（如珠光体=共析成分）</span>。</li>
+      <li>Fe-Fe3C 常考：亚共析钢先共析铁素体量、珠光体量；过共析钢二次渗碳体量；亚共晶白口铁一次渗碳体量。</li>
+      <li>室温组织还要考虑三次渗碳体（量小，一般说明“忽略”）。</li>
+    </ul>
+    <div class="ref">真题：25-849-Q7（Fe-Fe3C 二次渗碳体 + 画冷却曲线）、23-919-Q12、22-849-Q3、24-848-Q5</div>
+  </div>
+
+  <div class="model hot">
+    <h4>模型 2｜正常凝固（Scheil 方程）与偏析</h4>
+    <div class="formula">C_S = k₀·C₀·(1−f)^(k₀−1)</div>
+    <ul>
+      <li>f 是已凝固分数；k₀&lt;1 时 C_S 随 f 增大而升高（正偏析）。</li>
+      <li>常问：某 f 时固相成分、液相成分、平均成分；或证明“平衡凝固无偏析”。</li>
+      <li>对比“平衡凝固”——固相扩散充分，成分沿固相线变化。</li>
+    </ul>
+    <div class="ref">真题：22-849-Q5(2)、20-849-Q7、23-849-Q6、22-919-Q3</div>
+  </div>
+
+  <div class="model hot">
+    <h4>模型 3｜成分过冷判据与界面形态</h4>
+    <div class="formula">G/R ≥ |m|·C₀·(1−k₀)/(k₀·D) 时保持平面界面</div>
+    <ul>
+      <li>G 增大或 R 减小 → 成分过冷减小 → 平面→胞状→枝晶。</li>
+      <li>有效分配系数 k_E 用于“有对流/有边界层”的题；δ 越小 k_E→k₀。</li>
+    </ul>
+    <div class="ref">真题：23-849-Q6、22-849-Q5、21-849-Q7、13-849-Q5</div>
+  </div>
+
+  <div class="model">
+    <h4>模型 4｜由自由能曲线画相图</h4>
+    <ul>
+      <li>做法：多条 G–x 曲线逐温度取公切线，切点成分连成液相线/固相线；切线跨越两相区判共晶/包晶。</li>
+      <li>答题顺序：①标公切点 ②连边界线 ③标相区 ④写反应式。</li>
+    </ul>
+    <div class="ref">真题：22-849-Q3（三幅 G–x 曲线判共晶并画相图）、21-849-Q5</div>
+  </div>
+
+  <h3>作图要点</h3>
+  <ul>
+    <li><b>给转变数据画相图</b>：定 A、B 熔点 → 标共晶点 E、固溶度极限点 → 连液相线/固相线/溶解度线（solvus）→ 标相区与反应式（L→α+β 等）。</li>
+    <li><b>冷却曲线</b>：纯金属一个平台；固溶体平滑下降 + 拐点；共晶合金在共晶温度长平台；包晶/共析有平台 + 组织变化标注。<span class="k">每个转折点标注对应的相变与组织</span>。</li>
+  </ul>
+  <div class="ref">真题：22-919-Q4（共晶+共析画相图）、24-848-Q5（冷却过程+组织量）、25-849-Q7(2)、21-848-Q1、21-919-Q7</div>
+</div>
+
+<div class="panel">
+  <h2 id="s9">八、第8章 三元相图（10 题）</h2>
+
+  <div class="model hot">
+    <h4>模型 1｜直线法则 + 杠杆定律（定成分）</h4>
+    <ul>
+      <li>三相共存时合金点必在两相连线（共轭线）上；用杠杆定两相量，再用重心法则定三相量。</li>
+      <li>重心法则：w_A = 面积比（对顶点 A 的 w = S_BCD 对面三角形面积比）。</li>
+      <li>等温截面读成分：过点作平行于三边的线，读三个质量分数（三者之和 = 100%）。</li>
+    </ul>
+    <div class="ref">真题：23-921-Q3（M 分解为 B+L，给质量比与含量比反求成分）、20-848-Q10、20-919-Q8</div>
+  </div>
+
+  <div class="model">
+    <h4>模型 2｜三元共晶 / 四相平衡冷却分析</h4>
+    <ul>
+      <li>冷却路径：液相面 → 二次结晶（两相区，成分沿共轭线走）→ 三元共晶点（四相平衡 L→α+β+γ）→ 室温组织。</li>
+      <li>组织量：共晶前先算初晶量（杠杆），剩余液相按三元共晶成分全部结晶。</li>
+    </ul>
+    <div class="ref">真题：19-849-Q9、18-849-Q5、17-849-Q8</div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2 id="s10">九、作图题总清单（考前默画一遍）</h2>
+  <table>
+    <tr><th>图形</th><th>画法要点</th><th>真题</th></tr>
+    <tr><td>立方晶胞晶面/晶向</td><td>定截距/坐标 → 连面 → 标负号；配合原子位置</td><td>18-849-Q1、11-849-Q1、23-849-二-1、20-848-Q1</td></tr>
+    <tr><td>二元相图（给定转变）</td><td>端点熔点 → 共晶/包晶点 → 固溶度线 → 相区标注</td><td>22-919-Q4、24-848-Q5</td></tr>
+    <tr><td>冷却曲线</td><td>平台=恒温反应；拐点=开始析出；标组织</td><td>25-849-Q7、21-848-Q1、21-919-Q7、16-849-Q6</td></tr>
+    <tr><td>自由能–成分曲线</td><td>公切线定平衡；切点连线得相界</td><td>22-849-Q3、21-849-Q5</td></tr>
+    <tr><td>成分过冷区示意</td><td>T_L 曲线 vs 三条 G 线；标 ΔT_c 与界面形态</td><td>22-849-Q5、13-849-Q5</td></tr>
+    <tr><td>铸锭三区</td><td>细晶区/柱状晶/等轴晶 + 原因标注</td><td>26-849-综合2</td></tr>
+    <tr><td>扩散浓度分布</td><td>erfc 曲线；t 越大越平缓；标 C_s、C₀</td><td>21-849-Q2</td></tr>
+    <tr><td>位错交割</td><td>画交割前后；标扭折/割阶</td><td>24-848-Q4、19-849-Q4</td></tr>
+    <tr><td>组织示意</td><td>珠光体片层、魏氏组织、枝晶、再结晶晶粒</td><td>23-919-Q11、18-849-Q9</td></tr>
+  </table>
+</div>
+
+<div class="panel">
+  <h2 id="s11">十、计算题通用流程与易错点</h2>
+  <ul>
+    <li><b>四步：</b>①列公式（写符号）②统一单位（K、cm、J）③代入（先代数后数值）④写结论 + 单位 + 一句物理意义。</li>
+    <li><b>单位陷阱：</b>nm→cm 是 10⁻⁷；kJ→J 是 10³；℃→K 加 273；MPa = 10⁶ Pa。</li>
+    <li><b>有效数字：</b>结果给 2~3 位；百分比保留 1 位小数即可。</li>
+    <li><b>文字题别只写数：</b>“说明物理意义/影响因素”占一半分，尤其相图、扩散、再结晶。</li>
+    <li><b>作图题：</b>标坐标轴与单位、标关键温度/成分点、图例与组织名称，缺一项扣分。</li>
+  </ul>
+</div>
+
+<div class="panel">
+  <h2 id="s12">十一、建议刷题顺序（20 题覆盖全部模型）</h2>
+  <ul>
+    <li>第 1 组（晶体几何）：22-847-Q2 → 21-847-Q3 → 22-918-Q7 → 22-918-Q8 → 23-847-Q8</li>
+    <li>第 2 组（缺陷）：21-849-Q4 → 23-849-Q4 → 23-847-Q10 → 22-918-Q18</li>
+    <li>第 3 组（扩散）：21-849-Q2 → 24-847-Q5 → 20-919-Q6</li>
+    <li>第 4 组（形变）：24-848-Q7 → 20-848-Q6 → 22-849-Q6 → 18-849-Q9</li>
+    <li>第 5 组（凝固）：18-849-Q8 → 24-848-Q6 → 26-849-综合2</li>
+    <li>第 6 组（相图）：25-849-Q7 → 24-848-Q5 → 22-849-Q5 → 22-919-Q4 → 22-849-Q3</li>
+    <li>第 7 组（三元）：23-921-Q3 → 20-848-Q10</li>
+  </ul>
+  <p class="sub">练完这 20 题，计算/作图部分基本没有新模型了；剩下的是同模型换数据。</p>
+</div>
+
+<footer>上海大学 849 材料科学基础 · 重点计算/作图总结 · 依据 2002—2026 真题 483 题归纳</footer>
+</div>
+</body>
+</html>
